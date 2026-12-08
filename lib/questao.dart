@@ -5,8 +5,6 @@ class Questao extends StatelessWidget {
 
   const Questao(this.texto, {super.key});
 
-
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -16,8 +14,7 @@ class Questao extends StatelessWidget {
         texto,
         style: TextStyle(fontSize: 28),
         textAlign: TextAlign.center,
-
-        ),
+      ),
     );
   }
 }

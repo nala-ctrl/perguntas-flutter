@@ -1,21 +1,23 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class Resposta extends StatelessWidget {
   final String respostas;
+  final void Function() onSelect;
 
-  const Resposta(this.respostas, {super.key});
+  const Resposta(this.respostas, this.onSelect, {super.key});
 
   @override
-    Widget build(BuildContext context) {
-      // TODO: implement build
-      return ElevatedButton(
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           foregroundColor: Colors.white,
-          backgroundColor:Colors.blueAccent
+          backgroundColor: Colors.pinkAccent,
         ),
-        onPressed: () {},
-        child: Text(respostas)
-      );
-    }
+        onPressed: onSelect,
+        child: Text(respostas),
+      ),
+    );
+  }
 }

@@ -1,12 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:projeto_perguntas/questao.dart';
-import 'package:projeto_perguntas/resposta.dart';
+import 'package:projeto_perguntas/resultado.dart';
 
+import './questionario.dart';
 
-main() => runApp(PerguntaApp());
+void main() => runApp(const PerguntaApp());
+
+class PerguntaApp extends StatefulWidget {
+  const PerguntaApp({super.key});
+
+  @override
+  State<PerguntaApp> createState() => _PerguntaAppState();
+}
 
 class _PerguntaAppState extends State<PerguntaApp> {
-  var _perguntaSelecionada = 0;
+  int _perguntaSelecionada = 0;
+
+  final List<Map<String, Object>> _perguntas = const [
+    {
+      'texto': 'Qual é a sua cor favorita?',
+      'respostas': ['Preto', 'Vermelho', 'Verde', 'Branco'],
+    },
+    {
+      'texto': 'Qual é o seu animal favorito?',
+      'respostas': ['Coelho', 'Cobra', 'Elefante', 'Corvo'],
+    },
+    {
+      'texto': 'Qual é o sua cidade favorita?',
+      'respostas': ['Londres', 'Sao Paulo', 'Portugal', 'Hong Kong'],
+    },
+  ];
 
   void _responder() {
     setState(() {
@@ -17,32 +39,19 @@ class _PerguntaAppState extends State<PerguntaApp> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
-    final perguntas = [
-      'Qual e a sua cor favorita?',
-      'Qual e o seu animal favorito?',
-    ];
-
+    final bool temPerguntaSelecionada =
+        _perguntaSelecionada < _perguntas.length;
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: Text('Perguntas'),
-        ),
-        body: Column(
-          children: <Widget>[
-            Questao((perguntas[_perguntaSelecionada])),
-            Resposta('resposta 1'),
-            Resposta('resposta 2'),
-            Resposta('resposta 3'),
-          ],
-        ),
+        appBar: AppBar(title: const Text('Perguntas')),
+        body: temPerguntaSelecionada
+            ? Questionario(
+                perguntas: _perguntas,
+                perguntaSelecionada: _perguntaSelecionada,
+                responder: _responder,
+              )
+            : Resultado(),
       ),
     );
-  }
-}
-
-class PerguntaApp extends StatefulWidget {
-  _PerguntaAppState createState() {
-    return _PerguntaAppState();
   }
 }
