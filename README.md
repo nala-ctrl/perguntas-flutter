@@ -1,64 +1,19 @@
-# Perguntas — Flutter
+# Raciova
 
-Aplicativo mobile de perguntas e respostas desenvolvido durante meus estudos de Flutter e Dart, com o objetivo de consolidar conhecimentos em desenvolvimento mobile por meio da prática.
+Descubra o que você sabe. Aprenda o que falta.
 
-## Status do projeto
+Avaliação educacional de lógica de programação para Android em português brasileiro. O estudante confirma 24 respostas, consulta o desempenho em oito competências e revisa cada questão com uma explicação. A tentativa fica na memória do aplicativo. O conteúdo, as fontes e os ícones acompanham a instalação.
 
-🚧 Em desenvolvimento — projeto de aprendizado.
+Este projeto nasceu de um exercício de Flutter de um curso da Udemy. A tag `v0.1.0-baseline` preserva o questionário original. O código atual também serve de material para formação profissional.
 
-O aplicativo será atualizado progressivamente conforme meu avanço no curso.
+## Executar localmente
 
-## Tecnologias utilizadas
-
-- Flutter
-- Dart
-- Material Design
-- Git e GitHub
-
-## Funcionalidades implementadas
-
-- Interface de perguntas e respostas.
-- Exibição de perguntas a partir de uma lista.
-- Componentes reutilizáveis para perguntas e respostas.
-- Estrutura inicial de gerenciamento de estado.
-
-## Conceitos praticados
-
-- StatelessWidget e StatefulWidget.
-- Gerenciamento de estado com setState.
-- Componentização de interfaces.
-- Passagem de parâmetros entre widgets.
-- Listas e orientação a objetos.
-- Organização e separação de código.
-
-## Estrutura do projeto
-
-| Arquivo | Responsabilidade |
-|---|---|
-| lib/main.dart | Estrutura principal e gerenciamento de estado. |
-| lib/questao.dart | Componente responsável pela exibição das perguntas. |
-| lib/resposta.dart | Componente responsável pela exibição dos botões de resposta. |
-
-## Próximas etapas
-
-- [ ] Implementar seleção de respostas.
-- [ ] Implementar navegação entre perguntas.
-- [ ] Personalizar as alternativas de cada pergunta.
-- [ ] Implementar finalização do questionário.
-- [ ] Melhorar a interface.
-- [ ] Implementar testes.
-
-## Como executar
-
-Com o Flutter SDK instalado e um dispositivo configurado, execute:
+Com o SDK Flutter e o Android configurados, execute na raiz do projeto:
 
 ```bash
 flutter pub get
+flutter devices
 flutter run
 ```
 
-## Sobre o projeto
-
-Este repositório faz parte da minha jornada de aprendizado em desenvolvimento mobile com Flutter e Dart.
-
-O projeto é desenvolvido como exercício de um curso da Udemy e documenta minha evolução prática na tecnologia.
+Consulte [estado e validações](PROJECT_STATUS.md), [regras de negócio](docs/regras-de-negocio.md), [decisões técnicas](docs/decisoes-tecnicas.md) e [roteiro de leitura](docs/learning/04-code-reading-roadmap.md).
